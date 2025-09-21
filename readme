@@ -1,0 +1,49 @@
+
+1. Clone the repository
+bash
+git clone <your-repo-url>
+cd campuswatch
+
+2. Set up a virtual environment and install dependencies
+bash
+python -m venv env
+env\Scripts\activate     # For Windows
+
+3. Apply migrations and create a superuser
+bash
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+
+4. Start the development server
+bash
+python manage.py runserver
+
+API Endpoints Overview
+Health Problems
+GET /api/healthproblems/ : List all health problems
+
+GET /api/healthproblems/<id>/ : Get details for a specific health problem
+
+User Profiles (Versioned)
+GET /api/v1/profile/ : List users (v1: id, name, email)
+
+GET /api/v1/profile/<id>/ : Get single user (v1)
+
+GET /api/v2/profile/ : List users (v2: id, name, email, bio)
+
+GET /api/v2/profile/<id>/ : Get single user (v2)
+
+All routes return JSON.
+
+Development Notes
+Restart the server after changing URLs or logic.
+
+Use /admin to manage models if you create a superuser.
+
+Use /api/ to explore the available routes (if you implement a route-list view).
+
+Requirements
+pip install django djangorestframework
+pip install VirtualEnv
+        ...
