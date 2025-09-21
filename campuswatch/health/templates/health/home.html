@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<h1>Health Conditions</h1>
+
+<div>
+    {% for health in healths %}
+        <div>
+            <h5>{{health.id}}----{{health.health_problem}}</h5>
+        </div>
+
+
+    {% endfor %}
+</div>
+
+
+{% endblock content %}
